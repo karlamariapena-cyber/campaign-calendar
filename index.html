@@ -159,7 +159,10 @@ table.trk{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
 .kits{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr));gap:16px}
 .kit{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .kit .hd{padding:14px 18px 12px;border-top:6px solid var(--kc);background:color-mix(in srgb,var(--kc) 9%,var(--surface))}
-.kit.coming{--kc:#d92d2d}.kit.out{--kc:#1e9e5a}
+.kit.coming{--kc:#d92d2d}.kit.out{--kc:#1e9e5a}.kit.coupon{--kc:#7a4fd6}
+.kit .pic{display:block;width:100%;height:200px;object-fit:contain;background:#f3f1ec;border-bottom:1px solid var(--line)}
+.ksec.coupon{--kc:#7a4fd6}
+.chead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:28px 0 12px}.chead .ksec{margin:0}
 .kit .st{display:inline-block;font:700 11.5px var(--body);letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--kc);padding:3px 9px;border-radius:999px;margin-bottom:8px}
 .kit .when{color:var(--kc);font-weight:600}
 .ksec{font-size:20px;font-weight:800;display:flex;align-items:center;gap:10px;margin:8px 0 12px}
@@ -301,13 +304,16 @@ table.ptab{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px;l
  <div class="view" id="v-marketing-kits" hidden>
   <header class="pagehead">
    <h1>Marketing Kits</h1>
-   <p>The sales sheet and video ad for each game and product, ready for Sales to share with customers. Click <b>Open</b> to view a file, or <b>Copy link</b> to paste it into an email.</p>
+   <p>The sales sheet and video ad for each game and product, plus our promotional coupons, ready for Sales to share with customers. Click <b>Open</b> to view a file, or <b>Copy link</b> to paste it into an email.</p>
   </header>
   <div class="kbar">
    <input id="ksearch" type="search" placeholder="Search games and products" aria-label="Search games and products">
    <a class="btn pri master" id="kmaster" target="_blank" rel="noopener">Open the master folder (02_External Download)</a>
   </div>
   <div id="kits"></div>
+  <div class="chead"><h2 class="ksec coupon">Promotional coupons <span id="ccount"></span></h2><a class="btn pri" id="cupload" target="_blank" rel="noopener">Upload a coupon (SharePoint)</a></div>
+  <p class="small" style="margin:0 0 12px">Upload the coupon file to the SharePoint folder, then paste its link into COUPON_LINKS on this page (or send it to Karla) and it shows up here.</p>
+  <div class="kits" id="coupons"></div>
   <p class="small">Links open in SharePoint. You need to be signed in to the Pong Studios SharePoint to see them.</p>
  </div>
  <div class="view" id="v-sales-tracker" hidden>
@@ -372,17 +378,17 @@ N("2026-11-23","Snow Birds","Sales sheet (PDF)","Internal","Amer / Karla","Done"
 N("2026-11-24","Santa's Gift Hunt","Assets: trailer, screenshots, promo art","Internal","Amer"),
 N("2026-11-24","Santa's Gift Hunt","Sales sheet (PDF) + launch package link","Internal","Amer / Karla"),
 N("2026-12-02","Santa's Gift Hunt","Contact your customers: Santa's Gift Hunt is live today, share the game sheet + trailer","Distributors","Sales reps","","On launch day"),
-N("2026-12-08","Snow Birds","GAME LIVE","—","","Milestone","Tuesday AM, pending Simon’s Monday call with Blazesoft (PFH 3.00 backend). Monday Dec 7 was a no-go. Moved from Dec 3"),
-N("2026-12-09","Snow Birds","Follow up with your customers: Snow Bird Bonus Extreme is live, share the game sheet + trailer","Distributors","Sales reps","","Day after launch. Same day as the MISSING cabinet email"),
+N("2026-12-09","Snow Birds","GAME LIVE","—","","Milestone","Wednesday, with PFH 3.00 (Blazesoft supports the backend). Moved from Dec 3, then Dec 8"),
+N("2026-12-10","Snow Birds","Follow up with your customers: Snow Bird Bonus Extreme is live, share the game sheet + trailer","Distributors","Sales reps","","Day after launch. Same day Michael and Katia start the cabinet calls"),
 N("2026-11-30","Lanterns Rising","4-week check-in","Internal","Shemal","In progress","4 weeks = Nov 30 (old sheet said Nov 23)"),
 N("2026-12-02","Santa's Gift Hunt","GAME LIVE","—","","Milestone"),
-N("2026-12-08","Snow Birds","Launch email to distributors","Distributors","Karla","","Moved from Dec 3. Send only once Simon confirms it’s live"),
+N("2026-12-09","Snow Birds","Launch email to distributors","Distributors","Karla","","Moved from Dec 3, then Dec 8. Send only once Simon confirms it’s live"),
 N("2026-12-02","Santa's Gift Hunt","Launch email to distributors","Distributors","Karla"),
-N("2026-12-08","Snow Birds","VGT + LinkedIn posts","Distributors","Karla","","Moved from Dec 3"),
+N("2026-12-09","Snow Birds","VGT + LinkedIn posts","Distributors","Karla","","Moved from Dec 3, then Dec 8"),
 N("2026-12-02","Santa's Gift Hunt","VGT + LinkedIn posts","Distributors","Karla"),
-N("2026-12-08","Snow Birds","Player social: Snow Birds is here","Players","Karla","","Moved from Dec 3"),
+N("2026-12-09","Snow Birds","Player social: Snow Birds is here","Players","Karla","","Moved from Dec 3, then Dec 8"),
 N("2026-12-02","Santa's Gift Hunt","Player social: Santa's Gift Hunt is here","Players","Karla"),
-N("2026-12-08","Snow Birds","Player SMS","Players","Amer / Suki","Waiting for SMS","Moved from Dec 3"),
+N("2026-12-09","Snow Birds","Player SMS","Players","Amer / Suki","Waiting for SMS","Moved from Dec 3, then Dec 8"),
 N("2026-12-02","Santa's Gift Hunt","Player SMS","Players","Amer / Suki","Waiting for SMS"),
 N("2026-12-07","Robin's Arrow","Last chance: email to distributors","Distributors","Karla"),
 N("2026-12-07","Robin's Arrow","4-week check-in","Internal","Shemal"),
@@ -405,7 +411,7 @@ N("2026-12-02","Pharaoh's Quest","Pause all Pharaoh's Quest promos for P2P and S
 N("2026-12-02","Pharaoh's Quest","Ask Suki for the new Pharaoh's Quest P2P and Sweeps date","Internal","Karla","","Moved to January, date TBD","Marketing"),
 N("2026-12-02","Santa's Gift Hunt","Check that the Santa's Gift Hunt sends went out","Internal","Karla","","It's already live","Marketing"),
 N("2026-12-02","Pharaoh's Quest","URGENT: brief Amer on PFH Pharaoh's Quest (launches Dec 14)","Internal","Karla","","Late: should have been 3 weeks out. Rule of thumb: brief Amer 3 weeks out, Sales heads-up 1 week out, send on launch day, Sales follows up the next day.","Marketing"),
-N("2026-12-08","Snow Birds","Morning: email Simon and Suki to confirm the game is live","Internal","Karla","","Only send the launch emails once they confirm it's live. Depends on PFH 3.00 going live with Blazesoft","Marketing"),
+N("2026-12-09","Snow Birds","Morning: email Simon and Suki to confirm the game is live","Internal","Karla","","Only send the launch emails once they confirm it's live. Depends on PFH 3.00 going live with Blazesoft","Marketing"),
 N("2026-12-07","Pharaoh's Quest","Sales heads-up: PFH Pharaoh's Quest launches Dec 14","Sales team","Karla","","Share the game sheet + trailer so Sales is ready","Marketing"),
 N("2026-12-14","Pharaoh's Quest","Morning: email Simon and Suki to confirm the game is live","Internal","Karla","","Only send the launch emails once they confirm it's live.","Marketing"),
 N("2026-12-14","Pharaoh's Quest","GAME LIVE","—","","Milestone","PFH. P2P and Sweeps come later (January, date TBD)"),
@@ -823,6 +829,26 @@ document.getElementById("kits").addEventListener("click",async e=>{
   location.hash="calendar";const m=MONTHS.findIndex(([y,mo])=>it.date.slice(0,7)==iso(y,mo,1).slice(0,7));if(m>=0)render(m);
   const el=document.querySelector(`.cal [data-i="${it.i}"]`);if(el)el.scrollIntoView({block:"center"});openItem(it,el)}});
 drawKits();
+
+/* Promotional coupons: add one entry to COUPONS. Put the SharePoint link to the file in COUPON_LINKS when it is ready. */
+const COUPON_FOLDER=MASTER;
+const COUPONS=[
+ {name:"Instant Bingo $10 Free Play Voucher",brand:"Instant Bingo · P2P",kind:"$10 free play · Redeem at game cabinet",pic:"coupons/instant-bingo-10-voucher.jpg",note:"1,000 printed · 130 used (13%) · Under review"},
+ {name:"Play From Home $10 Free Play Voucher",brand:"WCE · PFH",kind:"$10 free play · Redeem at kiosk",pic:"coupons/pfh-10-voucher.jpg",note:"3,800 printed · 101 used (2.7%) · Under review"},
+ {name:"$10 Tournament Code",brand:"WCE · PFH",kind:"Tournament code",pic:"",note:""},
+ {name:"$5 Sign-up Code",brand:"WCE · PFH",kind:"Sign-up code",pic:"",note:""}
+];
+const COUPON_ASSETS=[["art","Coupon artwork","Print-ready file"],["results","Results","How it performed (from Shemal)"]];
+const COUPON_LINKS={};
+document.getElementById("cupload").href=COUPON_FOLDER;
+function drawCoupons(){const q=document.getElementById("ksearch").value.trim().toLowerCase();
+ const l=COUPONS.filter(c=>!q||(c.name+" "+c.brand+" "+c.kind+" coupon voucher promo").toLowerCase().includes(q));
+ document.getElementById("ccount").textContent=l.length;
+ document.getElementById("coupons").innerHTML=l.map(c=>`<article class="kit coupon">${c.pic?`<img class="pic" src="${esc(c.pic)}" alt="${esc(c.name)}">`:""}<div class="hd"><span class="st">Promo coupon</span><h2>${esc(c.name)}</h2><div class="tags"><span class="tag">${esc(c.brand)}</span><span class="tag">${esc(c.kind)}</span></div>${c.note?`<div class="when">${esc(c.note)}</div>`:""}</div>
+  <ul>${COUPON_ASSETS.map(([id,lab,sub])=>{const u=(COUPON_LINKS[c.name]||{})[id]||"";return `<li><div class="an">${esc(lab)}<small>${esc(sub)}</small></div>${u?`<a class="kbtn go" href="${esc(u)}" target="_blank" rel="noopener">Open</a><button class="kbtn" data-copy="${esc(u)}">Copy link</button>`:`<a class="kbtn" href="${esc(COUPON_FOLDER)}" target="_blank" rel="noopener">Upload</a>`}</li>`}).join("")}</ul></article>`).join("")||`<div class="empty">No match.</div>`}
+document.getElementById("ksearch").addEventListener("input",drawCoupons);
+document.getElementById("coupons").addEventListener("click",async e=>{const c=e.target.closest("[data-copy]");if(c){try{await navigator.clipboard.writeText(c.dataset.copy);say("Link copied")}catch(err){say("Copy didn't work here. Use Open, then copy from the address bar.")}}});
+drawCoupons();
 
 /* Sales Tracker */
 const KEY="pgs-sales-tracker-v1",CAMPS=["","PFH kiosks","Boards","Cabinets","New games"],STAT=["","Contacted","Interested","Demo booked","Ordered","Not now"];
