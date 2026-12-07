@@ -160,7 +160,7 @@ table.trk{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
 .kit{background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .kit .hd{padding:14px 18px 12px;border-top:6px solid var(--kc);background:color-mix(in srgb,var(--kc) 9%,var(--surface))}
 .kit.coming{--kc:#d92d2d}.kit.out{--kc:#1e9e5a}.kit.coupon{--kc:#7a4fd6}
-.kit .pic{display:block;width:100%;height:200px;object-fit:contain;background:#f3f1ec;border-bottom:1px solid var(--line)}
+.kit .pic{display:block;width:100%;height:190px;object-fit:contain;background:#f3f1ec;padding:12px;box-sizing:border-box;border-bottom:1px solid var(--line)}
 .ksec.coupon{--kc:#7a4fd6}
 .chead{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin:28px 0 12px}.chead .ksec{margin:0}
 .kit .st{display:inline-block;font:700 11.5px var(--body);letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--kc);padding:3px 9px;border-radius:999px;margin-bottom:8px}
@@ -312,7 +312,7 @@ table.ptab{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px;l
   </div>
   <div id="kits"></div>
   <div class="chead"><h2 class="ksec coupon">Promotional coupons <span id="ccount"></span></h2><a class="btn pri" id="cupload" target="_blank" rel="noopener">Upload a coupon (SharePoint)</a></div>
-  <p class="small" style="margin:0 0 12px">Upload the coupon file to the SharePoint folder, then paste its link into COUPON_LINKS on this page (or send it to Karla) and it shows up here.</p>
+  <p class="small" style="margin:0 0 12px">Click <b>Open</b> to view or print a coupon, or <b>Copy link</b> to share it. To add a new one, upload it to SharePoint and send the link to Karla.</p>
   <div class="kits" id="coupons"></div>
   <p class="small">Links open in SharePoint. You need to be signed in to the Pong Studios SharePoint to see them.</p>
  </div>
@@ -833,8 +833,11 @@ drawKits();
 /* Promotional coupons: add one entry to COUPONS. Put the SharePoint link to the file in COUPON_LINKS when it is ready. */
 const COUPON_FOLDER=MASTER;
 const COUPONS=[
- {name:"Instant Bingo $10 Free Play Voucher",brand:"Instant Bingo · P2P",kind:"$10 free play · Redeem at game cabinet",pic:"coupons/instant-bingo-10-voucher.jpg",note:"1,000 printed · 130 used (13%) · Under review"},
- {name:"Play From Home $10 Free Play Voucher",brand:"WCE · PFH",kind:"$10 free play · Redeem at kiosk",pic:"coupons/pfh-10-voucher.jpg",note:"3,800 printed · 101 used (2.7%) · Under review"},
+ {name:"P2P $10 Free Play Coupon",brand:"P2P",kind:"$10 free play · Redeem at game cabinet",pic:"coupons/p2p-10-coupon.png",art:"coupons/p2p-10-coupon.pdf",note:"5.6 × 2.5 in"},
+ {name:"Instant Bingo $10 Free Play Coupon",brand:"Instant Bingo",kind:"$10 free play · Redeem at game cabinet",pic:"coupons/instant-bingo-10-coupon.png",art:"coupons/instant-bingo-10-coupon.pdf",note:"5.6 × 2.5 in · Last batch: 130 of 1,000 used (13%) · Under review"},
+ {name:"Vertical Cabinet $10 Free Play Coupon",brand:"WCE · C2",kind:"$10 free play · Redeem at vertical cabinet",pic:"coupons/c2-vertical-10-coupon.png",art:"coupons/c2-vertical-10-coupon.pdf",note:"5.6 × 2.5 in · One per customer · No cash value"},
+ {name:"Horizontal Cabinet $10 Free Play Coupon",brand:"WCE · C2",kind:"$10 free play · Redeem at horizontal cabinet",pic:"coupons/c2-horizontal-10-coupon.png",art:"coupons/c2-horizontal-10-coupon.pdf",note:"5.6 × 2.5 in · One per customer · No cash value"},
+ {name:"Play From Home $10 Free Play Voucher",brand:"WCE · PFH",kind:"$10 free play · Redeem at kiosk",pic:"coupons/pfh-10-voucher.jpg",note:"Photo of the printed voucher · 101 of 3,800 used (2.7%) · Under review"},
  {name:"$10 Tournament Code",brand:"WCE · PFH",kind:"Tournament code",pic:"",note:""},
  {name:"$5 Sign-up Code",brand:"WCE · PFH",kind:"Sign-up code",pic:"",note:""}
 ];
@@ -845,7 +848,7 @@ function drawCoupons(){const q=document.getElementById("ksearch").value.trim().t
  const l=COUPONS.filter(c=>!q||(c.name+" "+c.brand+" "+c.kind+" coupon voucher promo").toLowerCase().includes(q));
  document.getElementById("ccount").textContent=l.length;
  document.getElementById("coupons").innerHTML=l.map(c=>`<article class="kit coupon">${c.pic?`<img class="pic" src="${esc(c.pic)}" alt="${esc(c.name)}">`:""}<div class="hd"><span class="st">Promo coupon</span><h2>${esc(c.name)}</h2><div class="tags"><span class="tag">${esc(c.brand)}</span><span class="tag">${esc(c.kind)}</span></div>${c.note?`<div class="when">${esc(c.note)}</div>`:""}</div>
-  <ul>${COUPON_ASSETS.map(([id,lab,sub])=>{const u=(COUPON_LINKS[c.name]||{})[id]||"";return `<li><div class="an">${esc(lab)}<small>${esc(sub)}</small></div>${u?`<a class="kbtn go" href="${esc(u)}" target="_blank" rel="noopener">Open</a><button class="kbtn" data-copy="${esc(u)}">Copy link</button>`:`<a class="kbtn" href="${esc(COUPON_FOLDER)}" target="_blank" rel="noopener">Upload</a>`}</li>`}).join("")}</ul></article>`).join("")||`<div class="empty">No match.</div>`}
+  <ul>${COUPON_ASSETS.map(([id,lab,sub])=>{const r=(COUPON_LINKS[c.name]||{})[id]||(id=="art"?c.art:"")||"";const u=r?new URL(r,location.href).href:"";return `<li><div class="an">${esc(lab)}<small>${esc(sub)}</small></div>${u?`<a class="kbtn go" href="${esc(u)}" target="_blank" rel="noopener">Open</a><button class="kbtn" data-copy="${esc(u)}">Copy link</button>`:`<a class="kbtn" href="${esc(COUPON_FOLDER)}" target="_blank" rel="noopener">Upload</a>`}</li>`}).join("")}</ul></article>`).join("")||`<div class="empty">No match.</div>`}
 document.getElementById("ksearch").addEventListener("input",drawCoupons);
 document.getElementById("coupons").addEventListener("click",async e=>{const c=e.target.closest("[data-copy]");if(c){try{await navigator.clipboard.writeText(c.dataset.copy);say("Link copied")}catch(err){say("Copy didn't work here. Use Open, then copy from the address bar.")}}});
 drawCoupons();
