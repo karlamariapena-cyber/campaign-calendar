@@ -241,7 +241,7 @@ table.ptab{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px;l
  <header class="top">
   <div>
    <h1>Launch &amp; Campaign Calendar</h1>
-   <p>PGS marketing · Oct 2026 – Apr 2027 · Plan updated Nov 24, 2026 · Today’s view updates by itself</p>
+   <p>PGS marketing · Oct 2026 – Apr 2027 · Plan updated Dec 7, 2026 · Today’s view updates by itself</p>
   </div>
   <div class="legend">
    <span class="launch"><i class="dot"></i>New games · PFH</span>
@@ -446,10 +446,12 @@ N("2026-12-02","Amusement Expo 2027","Confirm budget with Fern and Greg; book bo
 N("2026-12-10","PFH Players","Play From Home – SMS Campaign: promotional credits to 4 player groups ($10, $20, $50)","Players","Karla / Shemal","","Approved by Fern. 4 groups, 3 credit amounts.\n\n1. Rising (44 players), $10:\n\"Good news! Your phone time has earned you $10 in promotional credits to redeem on your favourite games. Details: [Link]. Reply STOP to opt out.\"\n\n2. Stopped – Small (50% of eligible players), $10:\n\"We've missed you! You have $10 in promotional credits available through your phone time account to redeem on your favourite games. Details: [Link]. Reply STOP to opt out.\"\n\n3. Stopped – Valuable (34 players), $20:\n\"It's been a while! Your phone time account is eligible for $20 in promotional credits to redeem on your favourite games. Come see what's new! Details: [Link]. Reply STOP to opt out.\"\n\n4. Stopped – Valuable Plus (12 players), $50:\n\"A special welcome-back offer just for you! Your phone time account is eligible for $50 in promotional credits to redeem on your favourite games. Details: [Link]. Reply STOP to opt out.\""),
 N("2026-12-16","Holiday","Holiday greeting eblast + social (distributors and players)","Distributors","Karla","","Moved from Dec 17 to clear the January teaser"),
 N("2026-12-18","Holiday","Office closure notice to customers","Distributors","Karla"),
+N("2026-12-31","Holiday","Happy New Year eblast + social (distributors and players)","Distributors","Karla","","E-blast plus a social media and LinkedIn post","Marketing"),
 N("2027-01-04","Reporting","December results report to Fern","Leadership","Karla"),
 N("2027-01-04","Holiday","\"What's coming in 2027\" email","Distributors","Karla","","Moved from Jan 5 to clear the PFH launch"),
 N("2027-01-13","YES","Q1 content piece: new titles for regulated markets","Distributors","Karla"),
 N("2027-01-15","Amusement Expo 2027","Booth design + asset list kickoff","Leadership","Karla / Amer"),
+N("2027-03-15","Amusement Expo 2027","AMUSEMENT EXPO, LAS VEGAS (Mar 15–18)","—","","Milestone","Big push for game boards and PFH kiosks at the booth"),
 // WCE website launch
 N("2026-11-24","WCE Website","LinkedIn post: our new website is live","Distributors","Karla","","Moved from Nov 16. Post once the site is confirmed live"),
 N("2026-11-24","WCE Website","Eblast: tour the new WCE website","Distributors","Karla","","Moved from Nov 16. Send once the site is confirmed live"),
@@ -459,11 +461,12 @@ N("2026-11-23","Cabinet Sales","PREP: confirm cabinet pricing and stock","Prep",
 N("2026-11-24","Cabinet Sales","PREP: Sales sends customer list (vertical only / horizontal only / both)","Prep","Sales","","Sort customers into three groups: only vertical, only horizontal, or both. Needed for the Dec 9 launch"),
 N("2026-11-30","Cabinet Sales","PREP: build cabinet eblasts + test sends","Prep","Karla","","One email: “MISSING: Your Money” (Dec 9), to all customers. Ready a week before.\n\nOPEN QUESTION: does anyone have earnings for our top vertical and horizontal games? One real number in each email, like \"This game earns about $X a week,\" would make the money point much stronger."),
 N("2026-12-04","Cabinet Sales","Cabinet photos and videos ready for the MISSING email","Prep","Amer","","","Marketing"),
-N("2026-12-09","Cabinet Sales","“MISSING: Your Money” email goes out","Distributors","Karla","","One teaser email to all customers: they’re missing money by not having the cabinet type that runs our newest games. Special pricing, limited inventory. Call to action: call your sales rep.\n\nNext day (Dec 10): Michael and Katia start calls with the case files."),
+N("2026-12-09","Cabinet Sales","“MISSING: Your Money” email goes out","Distributors","Karla","","Vertical cabinets only: horizontal gets its own email later (Fern, Dec 7). Promote the Catapult duals; Chinese duals only once delivery dates are confirmed. They’re missing money by not having the cabinet that runs our newest games. Attractive pricing and limited inventory, no promo price. Call to action: call your sales rep.\n\nNext day (Dec 10): Michael and Katia start calls with the case files."),
 N("2026-12-17","PFH Kiosk","Coming in January teaser for PFH kiosks and boards","Distributors","Karla","","Boards and kiosks stay open all month, so Sales can keep selling them"),
 N("2027-01-05","PFH Kiosk","PROGRAM LIVE","—","","Milestone"), N("2027-01-31","PFH Kiosk","KIOSK OFFER ENDS","—","","Milestone"),
 N("2027-01-05","PFH Kiosk","PFH + Kiosks launch","Distributors","Karla","","Next day: Sales calls their customers and sends the follow-up email"),
 N("2027-01-12","Board Sales","PROGRAM LIVE","—","","Milestone"),
+N("2027-01-31","Cabinet Sales","TARGET: commitments for all 45 vertical cabinets","—","","Milestone","Set by Fern, Dec 7. Weekly report: contacts, commitments, sales, trials, swaps, deployments, license revenue"),
 N("2027-01-12","Board Sales","Boards launch (WCE, and YES once the game lists are approved)","Distributors","Karla","","Next day: Sales calls their customers and sends the follow-up email"),
 N("2027-01-19","Cabinet Sales","Cabinets monthly email: something new","Distributors","Karla","","New games, a happy customer's story, or a reminder before spring. Next day: Sales follows up"),
 N("2027-01-26","New Games Preview","New games preview for February","Distributors","Karla","",""),
@@ -783,7 +786,7 @@ const KITS=[
   names.forEach(nm=>{const ex=KITS.find(k=>norm(k.name)==norm(nm)||k.cal==nm);
    if(ex){if(v2&&ex.brand!="V2 Sweeps")ex.also=`Also on V2 Sweeps, live ${fmt(it.date,{month:"short",day:"numeric"})}`;return}
    KITS.push({name:nm,brand:v2?"V2 Sweeps":"WCE · PFH",kind:"New game",cal:v2?"":nm,live:it.date,ci:it.i,ends:v2?"":endOf(nm),links:{}})})});
- [["Cabinets","cab","Vertical & horizontal"],["Play From Home kiosks","pfh","From $3,999"],["Game boards","board","No rev share"]].forEach(([nm,ty,sub])=>{
+ [["Cabinets","cab","45 vertical first, then horizontal"],["Play From Home kiosks","pfh","From $3,999"],["Game boards","board","No rev share"]].forEach(([nm,ty,sub])=>{
   const it=ITEMS.find(i=>i.ms&&i.type==ty)||ITEMS.filter(i=>i.type==ty&&i.aud=="Distributors").sort((x,y)=>x.date<y.date?-1:1)[0];
   KITS.push({name:nm,brand:"WCE",kind:"Product · "+sub,cal:"",live:it?it.date:"",ci:it?it.i:undefined,links:{}})});
  KITS.forEach(k=>{k.st=k.status||(k.live&&k.live<=TODAY?"out":k.live?"coming":"out")});}
