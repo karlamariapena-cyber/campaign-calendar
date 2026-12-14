@@ -8,22 +8,23 @@
 /* Layout idea: summary first (Today / Next / Overdue), then a calm month grid; colour = campaign, solid pill = live/ends */
 :root{
  --bg:#f5f6f8;--surface:#ffffff;--ink:#15171c;--muted:#6a707c;--line:#e4e6eb;--accent:#e5484d;
- --launch:#1e8a5a;--cab:#2563eb;--board:#7c3aed;--pfh:#d9730d;--hol:#d6336c;--plan:#0f766e;--v2:#475569;
+ --launch:#1e8a5a;--cab:#2563eb;--board:#7c3aed;--pfh:#d9730d;--hol:#d6336c;--plan:#0f766e;--v2:#475569;--prop:#a16207;
  --display:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
  --body:'Figtree',system-ui,-apple-system,'Segoe UI',sans-serif;
  color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
  --bg:#111317;--surface:#191c21;--ink:#eceef2;--muted:#9aa1ad;--line:#2a2e36;--accent:#ff6b6f;
- --launch:#3fbf85;--cab:#6b9bff;--board:#a98bff;--pfh:#f5a04a;--hol:#f06595;--plan:#2dd4bf;--v2:#a3b1c6;color-scheme:dark}}
+ --launch:#3fbf85;--cab:#6b9bff;--board:#a98bff;--pfh:#f5a04a;--hol:#f06595;--plan:#2dd4bf;--v2:#a3b1c6;--prop:#facc15;color-scheme:dark}}
 :root[data-theme="dark"]{
  --bg:#111317;--surface:#191c21;--ink:#eceef2;--muted:#9aa1ad;--line:#2a2e36;--accent:#ff6b6f;
- --launch:#3fbf85;--cab:#6b9bff;--board:#a98bff;--pfh:#f5a04a;--hol:#f06595;--plan:#2dd4bf;--v2:#a3b1c6;color-scheme:dark}
+ --launch:#3fbf85;--cab:#6b9bff;--board:#a98bff;--pfh:#f5a04a;--hol:#f06595;--plan:#2dd4bf;--v2:#a3b1c6;--prop:#facc15;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
 .wrap{max-width:1320px;margin:0 auto;padding:28px 24px 48px;display:flex;flex-direction:column;gap:22px}
-.launch{--c:var(--launch)}.cab{--c:var(--cab)}.board{--c:var(--board)}.pfh{--c:var(--pfh)}.hol{--c:var(--hol)}.plan{--c:var(--plan)}.v2{--c:var(--v2)}
+.launch{--c:var(--launch)}.cab{--c:var(--cab)}.board{--c:var(--board)}.pfh{--c:var(--pfh)}.hol{--c:var(--hol)}.plan{--c:var(--plan)}.v2{--c:var(--v2)}.prop{--c:var(--prop)}
+.ev.prop,.task.prop{outline:1.5px dashed var(--c);outline-offset:-1.5px}.chip.prop .dot{outline:1px dashed var(--c)}
 .tint{background:color-mix(in srgb,var(--c) 11%,var(--surface))}
 h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 /* header */
@@ -57,7 +58,7 @@ h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
 .scroll{max-height:420px;overflow:auto;display:flex;flex-direction:column;gap:6px;padding-right:2px}
 /* controls */
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.months{display:flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+.months{display:flex;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
 .months button{border:0;background:none;color:var(--muted);font:600 14px var(--body);padding:7px 14px;border-radius:7px;cursor:pointer}
 .months button.on{background:var(--ink);color:var(--surface)}
 .chips{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -206,7 +207,7 @@ table.ptab{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px;l
 .ptab col{width:auto}
 .ptab tbody tr:hover td{background:color-mix(in srgb,var(--c,var(--ink)) 5%,var(--surface))}
 /* team tags + details window */
-.tm{display:inline-block;font:700 10.5px var(--body);letter-spacing:.02em;padding:1px 5px;border-radius:4px;margin-right:5px;color:#fff;background:#6a707c;vertical-align:1px;white-space:nowrap}.tm.M{background:#2e86de}.tm.S{background:#e67e00}
+.tm{display:inline-block;font:700 10.5px var(--body);letter-spacing:.02em;padding:1px 5px;border-radius:4px;margin-right:5px;color:#fff;background:#6a707c;vertical-align:1px;white-space:nowrap}.tm.M{background:#2e86de}.tm.S{background:#e67e00}.tm.P{background:var(--prop);color:#fff}
 .ev{align-items:center;overflow-wrap:normal}.ev .t,.ev.ms>span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ev .tm{font-size:9.5px;padding:0 4px;margin-right:4px}
 .task>div{flex:1;min-width:0}.task .what{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -244,7 +245,7 @@ table.ptab{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px;l
  <header class="top">
   <div>
    <h1>Launch &amp; Campaign Calendar</h1>
-   <p>PGS marketing · Oct 2026 – Apr 2027 · Plan updated Dec 7, 2026 · Today’s view updates by itself</p>
+   <p>PGS marketing · Oct 2026 – Dec 2027 · Plan updated Dec 14, 2026 · Gold dashed = proposed in the 2027 budget, not approved yet · Today’s view updates by itself</p>
   </div>
   <div class="legend">
    <span class="launch"><i class="dot"></i>New games · PFH</span>
@@ -254,6 +255,7 @@ table.ptab{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px;l
    <span class="pfh"><i class="dot"></i>Play From Home kiosk sale</span>
    <span class="hol"><i class="dot"></i>Holiday</span>
    <span class="plan"><i class="dot"></i>Other marketing</span>
+   <span class="prop"><i class="dot"></i><b>Proposed · 2027 budget, not approved yet</b></span>
    <span><b class="tm M">Marketing</b><b class="tm S">Sales</b>= who is accountable</span>
   </div>
  </header>
@@ -543,11 +545,74 @@ N("2027-04-07","PFH Kiosk","Call your customers about yesterday's email, then se
 N("2027-02-10","Board Sales","Call your customers about yesterday's email, then send them a personal email","Distributors","Sales reps","","Log it in the tracker the same day","Sales"),
 N("2027-03-10","Board Sales","Call your customers about yesterday's email, then send them a personal email","Distributors","Sales reps","","Log it in the tracker the same day","Sales"),
 N("2027-04-14","Board Sales","Call your customers about yesterday's email, then send them a personal email","Distributors","Sales reps","","Log it in the tracker the same day","Sales"),
+// ===== 2027 budget tactics: PROPOSED, not approved yet (added Dec 14) =====
+N("2027-01-04","2027 plan (proposed)","Join AMOA and AAMA (member booth rate)","Internal","Karla","Proposed","Listed under March in the budget, but needs to happen before booth space is booked.","Proposed"),
+N("2027-02-01","2027 plan (proposed)","LinkedIn ads to distributors this month: teaser: Members only. The Board Room opens March 17. Request your key","Distributors","Karla","Proposed","Every click books a meeting with Sales.","Proposed"),
+N("2027-02-10","2027 plan (proposed)","RePlay Magazine ad materials due (March issue: The Board Room teaser)","Internal","Amer / Karla","Proposed","","Proposed"),
+N("2027-02-16","2027 plan (proposed)","Amusement Expo sponsorship paperwork due (floor decals, pre-show email)","Internal","Karla","Proposed","Deadline from the show.","Proposed"),
+N("2027-02-22","2027 plan (proposed)","Mailer: \"Your key to The Board Room\" to ~150 target distributors","Distributors","Karla","Proposed","Black envelope, metal keycard, sealed password card: bring this key to Booth 2763. Budget month: Feb, exact date TBC.","Proposed"),
+N("2027-03-01","2027 plan (proposed)","RePlay Magazine ad runs: \"What's behind the door? Booth 2763\"","Distributors","Karla","Proposed","March issue.","Proposed"),
+N("2027-03-08","2027 plan (proposed)","Show's pre-show email sends our Board Room invitation to all registered attendees","Distributors","Karla","Proposed","Needs a quote from the show.","Proposed"),
+N("2027-03-15","2027 plan (proposed)","Amusement Expo: education session or reception sponsor (Mar 15–16)","Distributors","Karla","Proposed (Maybe)","Maybe in the budget: needs a decision. Credibility, weaker for leads than the booth and decals.","Proposed"),
+N("2027-03-15","2027 plan (proposed)","Amusement Expo: lanyards / badges sponsorship (exclusive)","Distributors","Karla","Proposed (Maybe)","Maybe in the budget: needs a decision. Big \"WCE looks big\" moment, often sold out early.","Proposed"),
+N("2027-03-15","2027 plan (proposed)","LinkedIn ads to distributors this month: show week: The Board Room is open. Booth 2763","Distributors","Karla","Proposed","Every click books a meeting with Sales.","Proposed"),
+N("2027-03-17","2027 plan (proposed)","Amusement Expo show week: floor decals to the booth + mobile ads around the venue","Distributors","Karla","Proposed","Footprints from the hall entrance to The Board Room door; phone ads only at the convention center.","Proposed"),
+N("2027-03-17","2027 plan (proposed)","TRADE SHOW · Amusement Expo booth: The Board Room private viewings of the new game on the new board (floor Mar 17–18)","Show","Marketing + Sales","Proposed","Front of booth sells game boards; back is The Board Room, by key only. Dinner with distributors (The Board Meeting). Already booked on the calendar Mar 15 – this entry is the budgeted Board Room plan.","Proposed"),
+N("2027-03-18","2027 plan (proposed)","Press release: new game reveal (to RePlay and Georgia Amusement Journal)","Distributors","Karla","Proposed","Day after the reveal.","Proposed"),
+N("2027-03-22","2027 plan (proposed)","Join GAMOA (Georgia association)","Internal","Karla","Proposed","Listed under August in the budget; joining before the first ad gets a member discount on the Georgia ads.","Proposed"),
+N("2027-04-01","2027 plan (proposed)","Follow-up email to every Amusement Expo lead","Distributors","Karla","Proposed","Visitors: \"You've seen what's behind the door.\" Missed it: a private video look. Then Sales follows up.","Proposed"),
+N("2027-04-01","2027 plan (proposed)","Georgia Amusement Journal ad (1 of 6): teaser: a keyhole, \"The Board Room is coming to Georgia\"","Distributors","Karla","Proposed","Ad due ~1st of the month.","Proposed"),
+N("2027-04-01","2027 plan (proposed)","LinkedIn ads to distributors this month: recruitment: Take a seat on the board. Distributors wanted","Distributors","Karla","Proposed","Every click books a meeting with Sales.","Proposed"),
+N("2027-04-21","2027 plan (proposed)","TRADE SHOW · Indian Gaming Tradeshow (IGA), Las Vegas: attend (Apr 19–22, floor Apr 21–22)","Show","2 people","Proposed","Pre-booked meetings. Scout Class II partners and the certification path before committing to a booth.","Proposed"),
+N("2027-05-03","2027 plan (proposed)","Georgia Amusement Journal ad (2 of 6): \"Own the Board\": buy our game boards outright, no rev share","Distributors","Karla","Proposed","Ad due ~1st of the month.","Proposed"),
+N("2027-05-03","2027 plan (proposed)","LinkedIn ads to distributors this month: Take a seat on the board. Distributors wanted","Distributors","Karla","Proposed","Every click books a meeting with Sales.","Proposed"),
+N("2027-05-11","2027 plan (proposed)","Monthly distributor email: new games, show invites and results","Distributors","Karla","Proposed","2nd Tuesday every month. Next day: Sales follows up.","Proposed"),
+N("2027-05-13","2027 plan (proposed)","TRADE SHOW · NCCOA North Carolina annual meeting: attend (date TBC)","Show","1–2 people","Proposed","Win back North Carolina business.","Proposed"),
+N("2027-05-27","2027 plan (proposed)","AMOT Texas: awards banquet / game night sponsor","Distributors","Karla","Proposed (Maybe)","Maybe in the budget: needs a decision. Only if the president's reception is sold out.","Proposed"),
+N("2027-05-27","2027 plan (proposed)","AMOT Texas: golf tournament hole sponsor","Distributors","Karla","Proposed","Our sign at one hole, relaxed time with Texas operators.","Proposed"),
+N("2027-05-27","2027 plan (proposed)","AMOT Texas: upgrade to a 10x20 Board Room booth","Show","Karla","Proposed (Maybe)","Maybe in the budget: needs a decision. Only if Vegas creates real demand from Texas distributors.","Proposed"),
+N("2027-05-27","2027 plan (proposed)","TRADE SHOW · AMOT Texas convention: attend + sponsor president's reception (date TBC)","Show","2 people","Proposed","Late May/June TBC (2026 was May 28–30, Austin). Bring the new game for private looks.","Proposed"),
+N("2027-06-01","2027 plan (proposed)","Georgia Amusement Journal ad (3 of 6): \"Georgia distributors: there's a seat on the board with your name on it\"","Distributors","Karla","Proposed","Ad due ~1st of the month.","Proposed"),
+N("2027-06-01","2027 plan (proposed)","LinkedIn ads to distributors this month: Take a seat on the board. Distributors wanted","Distributors","Karla","Proposed","Every click books a meeting with Sales.","Proposed"),
+N("2027-06-08","2027 plan (proposed)","Monthly distributor email: new games, show invites and results","Distributors","Karla","Proposed","2nd Tuesday every month. Next day: Sales follows up.","Proposed"),
+N("2027-06-10","2027 plan (proposed)","TRADE SHOW · WAMO Wisconsin conference: attend + sponsor (date TBC)","Show","2 people","Proposed","Asked for by Faran. Bring the new game on a tablet for private looks, then decide on 2028.","Proposed"),
+N("2027-06-15","2027 plan (proposed)","TRADE SHOW · SBC Summit North America, Toronto: attend (Jun 15–17)","Show","3 people","Proposed","Meet US and Canadian operators and regulators for PFH, EdgeLabs and licensed markets.","Proposed"),
+N("2027-06-22","2027 plan (proposed)","TRADE SHOW · Ohio Coin Machine Association meeting: attend (date TBC)","Show","1 person","Proposed","Keep accounts and track skill-game rules.","Proposed"),
+N("2027-06-24","2027 plan (proposed)","TRADE SHOW · Illinois operators (IGMOA/ICMOA) meeting: attend (date TBC)","Show","1 person","Proposed","Scouting only. Licensed VGT market; needs Illinois Gaming Board licensing.","Proposed"),
+N("2027-07-01","2027 plan (proposed)","Georgia Amusement Journal ad (4 of 6): \"The Board Room, Georgia edition\" + charity cabinet auction, save the date","Distributors","Karla","Proposed","Ad due ~1st of the month.","Proposed"),
+N("2027-07-01","2027 plan (proposed)","LinkedIn ads to distributors this month: Next stop: Georgia. The Board Room opens August","Distributors","Karla","Proposed","Every click books a meeting with Sales.","Proposed"),
+N("2027-07-13","2027 plan (proposed)","Monthly distributor email: new games, show invites and results","Distributors","Karla","Proposed","2nd Tuesday every month. Next day: Sales follows up.","Proposed"),
+N("2027-07-20","2027 plan (proposed)","TRADE SHOW · OIGA Oklahoma conference: attend (date TBC)","Show","2 people","Proposed","Go/no-go decision after IGA in April. Only if the Class II push is real.","Proposed"),
+N("2027-07-26","2027 plan (proposed)","Mailer: Georgia key + bidding paddle to ~150 target distributors","Distributors","Karla","Proposed","\"The Board Room opens in Georgia. Bring your key, and your paddle for the charity auction.\" Budget month: July, exact date TBC.","Proposed"),
+N("2027-08-02","2027 plan (proposed)","Georgia Amusement Journal ad (5 of 6): show issue: The Board Room is open, then bid on the cabinet","Distributors","Karla","Proposed","Ad due ~1st of the month.","Proposed"),
+N("2027-08-02","2027 plan (proposed)","LinkedIn ads to distributors this month: The Board Room is open in Georgia","Distributors","Karla","Proposed","Every click books a meeting with Sales.","Proposed"),
+N("2027-08-10","2027 plan (proposed)","Monthly distributor email: new games, show invites and results","Distributors","Karla","Proposed","2nd Tuesday every month. Next day: Sales follows up.","Proposed"),
+N("2027-08-10","2027 plan (proposed)","RePlay Magazine ad materials due (September issue: now shipping)","Internal","Amer / Karla","Proposed","","Proposed"),
+N("2027-08-18","2027 plan (proposed)","SAEE Georgia show week: mobile ads around the venue","Distributors","Karla","Proposed","\"Psst. The Board Room is 2 minutes away.\"","Proposed"),
+N("2027-08-18","2027 plan (proposed)","SAEE Georgia: Fern bids at the auction (spending cap)","Distributors","Fern","Proposed (Maybe)","Maybe in the budget: needs a decision. Needs Fern's OK and a spending cap.","Proposed"),
+N("2027-08-18","2027 plan (proposed)","SAEE Georgia: banquet or reception sponsor, same night as the charity auction","Distributors","Karla","Proposed","Confirm with GAMOA.","Proposed"),
+N("2027-08-18","2027 plan (proposed)","SAEE Georgia: charity cabinet in the live auction (new game on the new board)","Distributors","Karla","Proposed","All money raised goes to the Georgia amusement charity.","Proposed"),
+N("2027-08-18","2027 plan (proposed)","SAEE Georgia: upgrade to top-tier expo sponsor","Distributors","Karla","Proposed (Maybe)","Maybe in the budget: needs a decision. Logo across the show, signage, program listing, better booth spot. Tier to confirm from the GAMOA packet.","Proposed"),
+N("2027-08-18","2027 plan (proposed)","TRADE SHOW · SAEE Georgia: Board Room booth + sponsorship, charity cabinet out front (date TBC)","Show","Marketing + Sales","Proposed","Aug TBC (2026 was Aug 18–20), Duluth GA. Booth only if the Georgia COAM licence is granted by spring; otherwise attend.","Proposed"),
+N("2027-08-25","2027 plan (proposed)","TRADE SHOW · MoAMOA Missouri annual meeting: attend + sponsor (date TBC)","Show","2 people","Proposed","Key growth state. Confirm date with the association.","Proposed"),
+N("2027-09-01","2027 plan (proposed)","Georgia Amusement Journal ad (6 of 6): show recap: \"Thank you, Georgia. money raised\"","Distributors","Karla","Proposed","Ad due ~1st of the month.","Proposed"),
+N("2027-09-01","2027 plan (proposed)","LinkedIn ads to distributors this month: proof: X distributors took a seat on the board this year","Distributors","Karla","Proposed","Every click books a meeting with Sales.","Proposed"),
+N("2027-09-01","2027 plan (proposed)","RePlay Magazine ad runs: \"The industry's worst-kept secret is now shipping\"","Distributors","Karla","Proposed","","Proposed"),
+N("2027-09-07","2027 plan (proposed)","Press release: Georgia charity cabinet raises money","Distributors","Karla","Proposed","","Proposed"),
+N("2027-09-14","2027 plan (proposed)","Monthly distributor email: new games, show invites and results","Distributors","Karla","Proposed","2nd Tuesday every month. Next day: Sales follows up.","Proposed"),
+N("2027-09-14","2027 plan (proposed)","TRADE SHOW · AMOA of Florida: attend + sponsor (date TBC)","Show","2 people","Proposed","Key state. Dominick covers FL accounts.","Proposed"),
+N("2027-09-28","2027 plan (proposed)","TRADE SHOW · G2E Las Vegas: 20x20 booth (Sep 27–30)","Show","Marketing + Sales","Proposed","Licensed markets: tribal and commercial operators, regulators, iGaming (PFH, EdgeLabs). WCE uses the trip for distributor meetings.","Proposed"),
+N("2027-10-01","2027 plan (proposed)","LinkedIn ads to distributors this month: proof: X distributors took a seat on the board this year","Distributors","Karla","Proposed","Every click books a meeting with Sales.","Proposed"),
+N("2027-10-12","2027 plan (proposed)","Monthly distributor email: new games, show invites and results","Distributors","Karla","Proposed","2nd Tuesday every month. Next day: Sales follows up.","Proposed"),
+N("2027-11-01","2027 plan (proposed)","LinkedIn ads to distributors this month: Lock in your boards for 2028","Distributors","Karla","Proposed","Every click books a meeting with Sales.","Proposed"),
+N("2027-11-09","2027 plan (proposed)","Monthly distributor email: new games, show invites and results","Distributors","Karla","Proposed","2nd Tuesday every month. Next day: Sales follows up.","Proposed"),
+N("2027-12-06","2027 plan (proposed)","Review 2027 results and pick 2028 shows","Internal","Karla","Proposed","What worked, what to cut, which shows to exhibit at in 2028.","Proposed"),
+N("2027-12-14","2027 plan (proposed)","Monthly distributor email: new games, show invites and results","Distributors","Karla","Proposed","2nd Tuesday every month. Next day: Sales follows up.","Proposed"),
 N("2027-04-27","New Games Preview","New games preview for May","Distributors","Karla","","")
 ];
 
-const TYPE={"Cabinet Sales":"cab","Board Sales":"board","PFH Kiosk":"pfh","Holiday Cards":"hol","Holiday":"hol","US Holiday":"hol","Planning":"plan","Amusement Expo 2027":"plan","YES":"plan","Reporting":"plan","PFH Players":"plan","WCE Website":"plan"};
-const TNAME={launch:"New games · PFH",v2:"New games · V2 Sweeps",cab:"Cabinet sale",board:"Game board sale",pfh:"Play From Home kiosk sale",hol:"Holiday",plan:"Other marketing"};
+const TYPE={"Cabinet Sales":"cab","Board Sales":"board","PFH Kiosk":"pfh","Holiday Cards":"hol","Holiday":"hol","US Holiday":"hol","Planning":"plan","Amusement Expo 2027":"plan","YES":"plan","Reporting":"plan","PFH Players":"plan","WCE Website":"plan","2027 plan (proposed)":"prop"};
+const TNAME={launch:"New games · PFH",v2:"New games · V2 Sweeps",cab:"Cabinet sale",board:"Game board sale",pfh:"Play From Home kiosk sale",hol:"Holiday",plan:"Other marketing",prop:"Proposed · 2027 budget"};
 const PENDING={};
 const teamOf=o=>/Sales/.test(o)?"Sales":/Faran/.test(o)?"Marketing + Sales":/^(Fern|Greg)/.test(o)?"Leadership":/^Suki$/.test(o)?"Product":/^Shemal$/.test(o)?"Analytics":"Marketing";
 ITEMS.forEach((it,i)=>{it.i=i;it.type=TYPE[it.game]||(it.game.startsWith("V2 Sweeps")?"v2":"launch");it.ms=it.status=="Milestone";it.end=/ENDS/.test(it.task);it.team=it.team||(it.ms||it.game=="US Holiday"?"":teamOf(it.owner))});
@@ -602,7 +667,7 @@ const PLAIN={
 "__removed__": ""
 };
 ITEMS.forEach(it=>{const m=/^New games preview for (\w+)$/.exec(it.task);it.task=m?"Email distributors: preview of the new games coming in "+m[1]:(PLAIN[it.task]||it.task)});
-const tcls=it=>it.team=="Sales"?"S":it.team=="Marketing"?"M":"O";
+const tcls=it=>it.team=="Proposed"?"P":it.team=="Sales"?"S":it.team=="Marketing"?"M":"O";
 const tbs=it=>it.ms||!it.team?"":`<b class="tm ${tcls(it)}">${it.team=="Marketing"?"MKT":it.team=="Sales"?"SALES":esc(it.team)}</b>`;
 const tb=it=>it.ms||!it.team?"":`<b class="tm ${tcls(it)}">${esc(it.team)}</b>`;
 const pad=n=>String(n).padStart(2,"0");
@@ -614,7 +679,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 const name=it=>GN[it.game]||(it.type=="launch"?it.game+" (new game)":it.game);
 const label=it=>it.ms?(it.end?(it.task.includes("OFFER")?"Offer ends":"Ends"):"Goes live"):it.task;
 const byDate={};ITEMS.forEach(it=>(byDate[it.date]=byDate[it.date]||[]).push(it));
-const ORD={hol:-1,plan:4,launch:0,v2:0,pfh:1,cab:2,board:3};
+const ORD={hol:-1,plan:4,prop:5,launch:0,v2:0,pfh:1,cab:2,board:3};
 Object.values(byDate).forEach(a=>a.sort((x,y)=>(y.ms-x.ms)||(ORD[x.type]-ORD[y.type])));
 const stCls=it=>it.status=="Done"?" done":it.status=="Skip"?" skip":"";
 
@@ -637,7 +702,7 @@ function launches(y,m){const pre=iso(y,m,1).slice(0,7),MN2=["January","February"
  document.getElementById("olist").innerHTML=all.length?all.map(x=>`<div class="task ${x.type} tint"${x.i!=null?` data-i="${x.i}"`:""}><i class="dot"></i><div><div class="what">${esc(x.what)}</div><div class="who">${fmt(x.date,{weekday:"short",month:"short",day:"numeric"})}</div></div></div>`).join(""):`<div class="none">No launches this month.</div>`}
 
 /* Month grid */
-const MONTHS=[[2026,9],[2026,10],[2026,11],[2027,0],[2027,1],[2027,2],[2027,3]];
+const MONTHS=[[2026,9],[2026,10],[2026,11],[2027,0],[2027,1],[2027,2],[2027,3],[2027,4],[2027,5],[2027,6],[2027,7],[2027,8],[2027,9],[2027,10],[2027,11]];
 const MN=["January","February","March","April","May","June","July","August","September","October","November","December"];
 const cal=document.getElementById("cal"),mb=document.getElementById("months");
 function render(k){
