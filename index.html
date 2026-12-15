@@ -232,10 +232,41 @@ table.ptab{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px;l
 .prog dt{font:700 11.5px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
 .prog dd{margin:0}
 .prog.cab{--pc:var(--cab)}.prog.pfh{--pc:var(--pfh)}.prog.board{--pc:var(--board)}.prog.launch{--pc:var(--launch)}.prog.plan{--pc:var(--plan)}
+/* By Product view */
+.pchips{display:flex;flex-wrap:wrap;gap:8px}
+.pchip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:600 14px var(--body);padding:9px 14px;border-radius:999px;cursor:pointer}
+.pchip small{font-weight:500;color:var(--muted)}
+.pchip.on{border-color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--surface));box-shadow:inset 0 0 0 1px var(--c)}
+.psum{background:var(--surface);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px 28px}
+.psum h2{font-size:21px;font-weight:800}
+.psum .what{margin:6px 0 0;color:var(--muted);font-size:14px}.psum .what a{color:var(--c);font-weight:600}
+.psum .stats{display:flex;gap:10px;flex-wrap:wrap;align-content:flex-start;justify-content:flex-end}
+.psum .st{background:var(--bg);border-radius:10px;padding:8px 12px;min-width:96px}
+.psum .st b{display:block;font:800 18px var(--display);font-variant-numeric:tabular-nums}
+.psum .st span{font-size:12px;color:var(--muted)}
+.psum .next{grid-column:1/-1;font-size:14px;border-top:1px solid var(--line);padding-top:10px}
+.pbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.pteam{display:flex;gap:6px}
+table.pvt{border-collapse:collapse;width:100%;min-width:760px;font-size:14px}
+.pvt th{background:var(--bg);color:var(--muted);font:600 13px var(--body);text-align:left;padding:9px 12px;border-bottom:1px solid var(--line)}
+.pvt td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+.pvt tr.mon td{background:color-mix(in srgb,var(--c) 7%,var(--surface));font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding:7px 12px}
+.pvt tr.row{cursor:pointer}.pvt tr.row:hover td{background:color-mix(in srgb,var(--c) 5%,var(--surface))}
+.pvt td.d{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;width:120px}
+.pvt td.st{white-space:nowrap;color:var(--muted);width:130px}
+.pvt td.who{width:190px}.pvt td.who small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.pvt tr.ms td.w{font-weight:700}
+.pvt tr.done td,.pvt tr.skip td{opacity:.55}.pvt tr.skip td.w{text-decoration:line-through}
+.pvt tr.today td.d{color:var(--accent)}
+.pvt .tag{display:inline-block;font:600 11px var(--body);padding:1px 6px;border-radius:5px;background:var(--line);color:var(--muted);margin-left:6px;vertical-align:1px}
+.pvt .sub{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.pempty{padding:18px;color:var(--muted)}
+@media (max-width:760px){.psum{grid-template-columns:1fr}.psum .stats{justify-content:flex-start}}
 </style></head><body>
 <div class="wrap prep-off" id="app">
  <nav class="nav" aria-label="Pages">
   <a href="#calendar" data-v="calendar">Calendar</a>
+  <a href="#by-product" data-v="by-product">By Product</a>
   <a href="#programs" data-v="programs">Programs</a>
   <a href="#launch-tactics" data-v="launch-tactics">Launch Tactics</a>
   <a href="#sales-tracker" data-v="sales-tracker">Sales Tracker</a>
@@ -287,6 +318,16 @@ table.ptab{border-collapse:collapse;width:100%;min-width:1100px;font-size:14px;l
    </ul>
   </div>
  </section>
+ </div>
+ <div class="view" id="v-by-product" hidden>
+  <header class="pagehead">
+   <h1>By Product</h1>
+   <p>Pick a product to see everything we're doing for it, in date order: what goes out, when, and whether <span class="pill M">Marketing</span> or <span class="pill S">Sales</span> owns it. Click any row for the full details. Same dates as the calendar.</p>
+  </header>
+  <div class="pchips" id="pchips" role="tablist" aria-label="Product"></div>
+  <div id="psum"></div>
+  <div class="pbar"><div class="pteam" id="pteam"></div><button class="toggle" id="ppast" aria-pressed="false"><span class="sw"></span>Show earlier items</button></div>
+  <div class="tbox"><table class="pvt" id="pvt"></table></div>
  </div>
  <div class="view" id="v-programs" hidden>
   <header class="pagehead">
@@ -726,7 +767,7 @@ Object.entries(TNAME).forEach(([t,l])=>{const b=document.createElement("button")
 const offTeam=new Set();
 ["Marketing","Sales"].forEach(t=>{const b=document.createElement("button");b.className="chip";b.innerHTML=`<b class="tm ${t[0]}">${t}</b>`;b.setAttribute("aria-pressed","true");
  b.onclick=()=>{offTeam.has(t)?offTeam.delete(t):offTeam.add(t);b.classList.toggle("off",offTeam.has(t));b.setAttribute("aria-pressed",!offTeam.has(t));applyFilters()};chips.insertBefore(b,prepBtn)});
-function applyFilters(){document.querySelectorAll("[data-i]").forEach(el=>{const it=ITEMS[+el.dataset.i];el.classList.toggle("hide",off.has(it.type)||offTeam.has(it.team))})}
+function applyFilters(){document.querySelectorAll("#v-calendar [data-i]").forEach(el=>{const it=ITEMS[+el.dataset.i];el.classList.toggle("hide",off.has(it.type)||offTeam.has(it.team))})}
 prepBtn.onclick=()=>{const on=prepBtn.getAttribute("aria-pressed")!="true";prepBtn.setAttribute("aria-pressed",on);document.getElementById("app").classList.toggle("prep-off",!on)};
 render(start);
 
@@ -749,13 +790,13 @@ document.addEventListener("click",e=>{if(dlg.contains(e.target))return;const el=
 <script>
 {
 /* Top tabs */
-const views=["calendar","programs","launch-tactics","sales-tracker","marketing-kits"];
+const views=["calendar","by-product","programs","launch-tactics","sales-tracker","marketing-kits"];
 /* Programs: edit PROGRAMS to update the Programs tab. [name, colour, [when], [what], [who], [how], [[owner, role]]] — keep each item to a few words */
 const PROGRAMS=[["Cabinet sales", "cab", ["MISSING email: Dec 9", "Calls start: Dec 10", "Then monthly to Apr"], ["Each cabinet type has its own high-performing games", "Show customers the games, and money, they're missing"], ["All current customers, sorted: only vertical, only horizontal, both"], ["1 email", "Sales calls", "Follow-up email"], [["Me", "emails"], ["Amer", "photos, video"], ["Sales", "calls, follow-up"]]], ["PFH + kiosk sales", "pfh", ["Teaser Dec 17", "Launch Jan 5", "Offer ends Jan 31", "Then monthly to Apr"], ["Kiosks from $3,999", "No royalties until paid off"], ["Current distributors", "New distributors (Baniella, Premieros)"], ["Email", "Mailers", "Sales calls"], [["Me", "campaign"], ["Amer", "design"], ["Suki", "software"], ["Sales", "new leads"], ["Fern", "approves"]]], ["Game board sales", "board", ["Teaser Dec 17", "Launch Jan 12", "Then monthly to Apr"], ["Boards at one price, no rev share", "YES boards once lists are approved"], ["Customers who don't like rev share", "New customers"], ["Email", "LinkedIn", "Mailers", "Sales calls"], [["Me", "materials"], ["Sales", "calls, emails"]]], ["New game launches", "launch", ["Every month, Sept to Apr", "Next: Northern Buffalo Fortune Jan 4, Viking Voyage + Blade of Fortune Jan 5"], ["Tell everyone about each new game", "Brief Amer 3 weeks out, Sales heads-up 1 week out", "Launch morning: confirm live with Simon + Suki"], ["Distributors and operators", "Players", "Our Sales team"], ["Email", "SMS", "Social", "LinkedIn", "Sales sheet + video"], [["Me", "launch kit"], ["Amer", "videos"], ["Sales", "tell customers"]]], ["Play From Home – SMS Campaign", "plan", ["Jan 7", "Approved by Fern"], ["Win back lapsed players, grow rising ones"], ["4 player groups: Rising, Stopped – Small, Valuable, Valuable Plus"], ["Text with a $10, $20 or $50 credit"], [["Me", "messages"], ["Shemal", "data"], ["Amer / Suki", "sending (to confirm)"]]], ["Player Perks loyalty", "plan", ["No date yet (still a pitch)"], ["Club, Plus and VIP tiers"], ["WCE and PFH players", "Operators"], ["Rework to fit the PFH roadmap"], [["Me + Amer", "copy, kits"], ["Shemal", "spend bands"], ["Fern", "costs"], ["Suki", "delivery"]]]];
 {const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const li=a=>`<ul class="pl">${a.map(x=>`<li>${e(x)}</li>`).join("")}</ul>`;
 document.getElementById("progs").innerHTML=`<thead><tr><th>Program</th><th>When</th><th>What</th><th>Who (target)</th><th>How</th><th>Owner</th></tr></thead><tbody>`+PROGRAMS.map(([n,c,w,wh,who,how,o])=>`<tr class="${c}"><td class="pn"><i class="dot"></i>${e(n)}</td><td class="pw">${li(w)}</td><td>${li(wh)}</td><td>${li(who)}</td><td><div class="ptags">${how.map(h=>`<span>${e(h)}</span>`).join("")}</div></td><td>${o.map(([a,r])=>`<div class="po"><b>${e(a)}</b> <span>${e(r)}</span></div>`).join("")}</td></tr>`).join("")+`</tbody>`}
-function show(){const v=views.includes(location.hash.slice(1))?location.hash.slice(1):"calendar";
+function show(){const hv=location.hash.slice(1).split("?")[0],v=views.includes(hv)?hv:"calendar";
  views.forEach(x=>{document.getElementById("v-"+x).hidden=x!=v});
  document.querySelectorAll(".nav a").forEach(a=>a.classList.toggle("on",a.dataset.v==v))}
 addEventListener("hashchange",show);show();
@@ -933,6 +974,52 @@ document.getElementById("tadd").onclick=()=>{rows.push({});save();draw();const i
 document.getElementById("tcsv").onclick=()=>{const q=v=>'"'+String(v||"").replace(/"/g,'""')+'"';
  const csv=["Customer,Rep,Campaign,Last touch,Next step,Status",...rows.map(r=>F.map(f=>q(r[f])).join(","))].join("\n");
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));a.download="Sales_Tracker.csv";document.body.appendChild(a);a.click();a.remove()};
+draw();
+}
+</script>
+<script>
+{
+/* By Product: edit PRODUCTS to change the groups. [key, label, colour, test(item), program name on the Programs tab, one-line summary] */
+const PRODUCTS=[
+ ["cab","Cabinets","cab",it=>it.game=="Cabinet Sales","Cabinet sales","Vertical and horizontal cabinets: show customers the games, and money, they're missing."],
+ ["pfh","PFH kiosks","pfh",it=>it.game=="PFH Kiosk","PFH + kiosk sales","Kiosks from $3,999, no royalties until the kiosk pays for itself. Current and new distributors."],
+ ["board","Game boards","board",it=>it.game=="Board Sales","Game board sales","Buy game boards at one price, no rev share. WCE now, YES once the game lists are approved."],
+ ["games","New games","launch",it=>it.type=="launch"||it.type=="v2","New game launches","Every new game on PFH, Pull Tabs and V2 Sweeps: brief Amer 3 weeks out, Sales heads-up 1 week out, Sales follows up the day after launch."],
+ ["sms","PFH players","plan",it=>it.game=="PFH Players","Play From Home – SMS Campaign","Win back lapsed Play From Home players and grow rising ones with promotional credits."],
+ ["shows","Trade shows & new markets","prop",it=>it.game=="Amusement Expo 2027"||it.game=="2027 plan (proposed)","","Amusement Expo plus the proposed 2027 plan to win new US distributors (Georgia, Texas, Florida and more). Dashed = proposed, not approved yet."],
+ ["other","Other marketing","plan",it=>["YES","Reporting","WCE Website","Planning","Holiday","Holiday Cards"].includes(it.game),"","YES, the WCE website, holiday sends, reporting and team meetings."]
+];
+const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const MNL=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const items=k=>{const p=PRODUCTS.find(x=>x[0]==k);return ITEMS.filter(p[3]).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:(b.ms-a.ms))};
+let cur=(new URLSearchParams(location.hash.split("?")[1]||"").get("p"))||"cab",past=false;const offT=new Set();
+if(!PRODUCTS.some(p=>p[0]==cur))cur="cab";
+$("pchips").innerHTML=PRODUCTS.map(([k,l,c,t])=>{const n=ITEMS.filter(t).filter(it=>it.date>=TODAY).length;return `<button class="pchip ${c}" role="tab" data-p="${k}"><i class="dot"></i>${e(l)}<small>${n} coming up</small></button>`}).join("");
+$("pteam").innerHTML=["Marketing","Sales"].map(t=>`<button class="chip" data-t="${t}" aria-pressed="true"><b class="tm ${t[0]}">${t}</b></button>`).join("");
+const ml=it=>/LIVE|ENDS/.test(it.task)?label(it):it.task.charAt(0)+it.task.slice(1).toLowerCase();
+const who=it=>it.ms?"":(it.team?`<b class="tm ${it.team=="Proposed"?"P":it.team=="Sales"?"S":it.team=="Marketing"?"M":"O"}">${e(it.team)}</b>`:"")+(it.owner?`<small>${e(it.owner)}</small>`:"");
+function draw(){
+ const p=PRODUCTS.find(x=>x[0]==cur),[k,l,c,,prog,sum]=p,all=items(k);
+ document.querySelectorAll(".pchip").forEach(b=>{b.classList.toggle("on",b.dataset.p==k);b.setAttribute("aria-selected",b.dataset.p==k)});
+ const up=all.filter(it=>it.date>=TODAY&&it.status!="Done"&&it.status!="Skip");
+ const mk=up.filter(it=>it.team=="Marketing").length,sl=up.filter(it=>it.team=="Sales").length;
+ const nx=up.find(it=>!it.ms&&it.aud!="Prep"&&it.aud!="Internal")||up[0];
+ $("psum").innerHTML=`<div class="psum ${c}"><div><h2>${e(l)}</h2><p class="what">${e(sum)}${prog?` <a href="#programs">See it on the Programs tab</a>`:""}</p></div>
+  <div class="stats"><div class="st"><b>${up.length}</b><span>coming up</span></div><div class="st"><b>${mk}</b><span>Marketing</span></div><div class="st"><b>${sl}</b><span>Sales</span></div></div>
+  ${nx?`<div class="next"><b>Next:</b> ${fmt(nx.date,{weekday:"short",month:"short",day:"numeric"})} · ${e(nx.ms?ml(nx)+": "+name(nx):nx.task)}${nx.team?" · "+e(nx.team):""}</div>`:`<div class="next">Nothing coming up.</div>`}</div>`;
+ const rows=all.filter(it=>(past||it.date>=TODAY)&&!offT.has(it.team));
+ let h=`<thead><tr><th>Date</th><th>What happens</th><th>Who's accountable</th><th>Status</th></tr></thead><tbody>`,m="";
+ rows.forEach(it=>{const mo=it.date.slice(0,7);if(mo!=m){m=mo;h+=`<tr class="mon ${c}"><td colspan="4">${MNL[+mo.slice(5)-1]} ${mo.slice(0,4)}</td></tr>`}
+  const prep=it.aud=="Prep"||it.aud=="Internal",sub=k=="games"||k=="other"||(k=="shows"&&it.game!="2027 plan (proposed)")?name(it):"";
+  h+=`<tr class="row ${it.type}${it.ms?" ms":""}${it.status=="Done"?" done":it.status=="Skip"?" skip":""}${it.date==TODAY?" today":""}" data-i="${it.i}" tabindex="0"><td class="d">${fmt(it.date,{weekday:"short",month:"short",day:"numeric"})}</td><td class="w">${e(it.ms?ml(it):it.task)}${prep?`<span class="tag">Prep</span>`:""}${sub?`<span class="sub">${e(sub)}</span>`:""}</td><td class="who">${who(it)}</td><td class="st">${e(it.ms?"Milestone":it.status)}</td></tr>`});
+ h+=`</tbody>`;$("pvt").innerHTML=h;
+ if(!rows.length)$("pvt").innerHTML+=`<tbody><tr><td colspan="4" class="pempty">Nothing to show. Turn on <b>Show earlier items</b> to see what's already happened.</td></tr></tbody>`;
+}
+$("pchips").onclick=ev=>{const b=ev.target.closest("[data-p]");if(!b)return;cur=b.dataset.p;history.replaceState(null,"","#by-product?p="+cur);draw()};
+$("pteam").onclick=ev=>{const b=ev.target.closest("[data-t]");if(!b)return;const t=b.dataset.t;offT.has(t)?offT.delete(t):offT.add(t);b.classList.toggle("off",offT.has(t));b.setAttribute("aria-pressed",!offT.has(t));draw()};
+$("ppast").onclick=()=>{past=!past;$("ppast").setAttribute("aria-pressed",past);draw()};
+$("pvt").addEventListener("keydown",ev=>{if(ev.key=="Enter"){const r=ev.target.closest("[data-i]");if(r)r.click()}});
 draw();
 }
 </script></body></html>
