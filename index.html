@@ -718,7 +718,7 @@ const stCls=it=>it.status=="Done"?" done":it.status=="Skip"?" skip":"";
 
 /* Today panels */
 const task=(it,showDate)=>{
- const who=[showDate?fmt(it.date,{weekday:"short",month:"short",day:"numeric"}):"",it.aud=="Internal"?"Prep":"",it.owner,it.ms?"":it.status].filter(Boolean).join(" · ");
+ const who=[showDate?fmt(it.date,{weekday:"short",month:"short",day:"numeric"}):"",it.aud=="Internal"?"Prep":"",it.owner].filter(Boolean).join(" · ");
  return `<div class="task ${it.type} ${it.aud}${it.ms?" ms":" tint"}${stCls(it)}" data-i="${it.i}"><i class="dot"></i><div><div class="what">${tb(it)}${esc(name(it))}: ${esc(label(it))}</div>${who?`<div class="who">${esc(who)}</div>`:""}</div></div>`};
 const list=a=>a&&a.length?a.map(x=>task(x)).join(""):`<div class="none">Nothing scheduled.</div>`;
 document.getElementById("tdate").textContent=fmt(TODAY,{weekday:"long",month:"long",day:"numeric"});
@@ -778,7 +778,7 @@ function openItem(it,el){
  lastEl=el;dbox.className="box "+it.type;
  document.getElementById("dcamp").textContent=name(it);
  document.getElementById("dtitle").textContent=it.ms?label(it):it.task;
- const rows=[["When",fmt(it.date,{weekday:"long",month:"long",day:"numeric",year:"numeric"})],["Accountable",it.team?it.team+(it.owner?" ("+it.owner+")":""):""],["Audience",it.aud&&it.aud!="—"?it.aud:""],["Status",it.ms?"":it.status],["Notes",it.notes]].filter(r=>r[1]);
+ const rows=[["When",fmt(it.date,{weekday:"long",month:"long",day:"numeric",year:"numeric"})],["Accountable",it.team?it.team+(it.owner?" ("+it.owner+")":""):""],["Audience",it.aud&&it.aud!="—"?it.aud:""],["Notes",it.notes]].filter(r=>r[1]);
  document.getElementById("dl").innerHTML=rows.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("");
  dlg.classList.add("on");document.getElementById("dx").focus()}
 function closeDlg(){dlg.classList.remove("on");if(lastEl&&lastEl.focus)lastEl.focus()}
@@ -1009,12 +1009,12 @@ function draw(){
   <div class="stats"><div class="st"><b>${up.length}</b><span>coming up</span></div><div class="st"><b>${mk}</b><span>Marketing</span></div><div class="st"><b>${sl}</b><span>Sales</span></div></div>
   ${nx?`<div class="next"><b>Next:</b> ${fmt(nx.date,{weekday:"short",month:"short",day:"numeric"})} · ${e(nx.ms?ml(nx)+": "+name(nx):nx.task)}${nx.team?" · "+e(nx.team):""}</div>`:`<div class="next">Nothing coming up.</div>`}</div>`;
  const rows=all.filter(it=>(past||it.date>=TODAY)&&!offT.has(it.team));
- let h=`<thead><tr><th>Date</th><th>What happens</th><th>Who's accountable</th><th>Status</th></tr></thead><tbody>`,m="";
- rows.forEach(it=>{const mo=it.date.slice(0,7);if(mo!=m){m=mo;h+=`<tr class="mon ${c}"><td colspan="4">${MNL[+mo.slice(5)-1]} ${mo.slice(0,4)}</td></tr>`}
+ let h=`<thead><tr><th>Date</th><th>What happens</th><th>Who's accountable</th></tr></thead><tbody>`,m="";
+ rows.forEach(it=>{const mo=it.date.slice(0,7);if(mo!=m){m=mo;h+=`<tr class="mon ${c}"><td colspan="3">${MNL[+mo.slice(5)-1]} ${mo.slice(0,4)}</td></tr>`}
   const prep=it.aud=="Prep"||it.aud=="Internal",sub=k=="games"||k=="other"||(k=="shows"&&it.game!="2027 plan (proposed)")?name(it):"";
-  h+=`<tr class="row ${it.type}${it.ms?" ms":""}${it.status=="Done"?" done":it.status=="Skip"?" skip":""}${it.date==TODAY?" today":""}" data-i="${it.i}" tabindex="0"><td class="d">${fmt(it.date,{weekday:"short",month:"short",day:"numeric"})}</td><td class="w">${e(it.ms?ml(it):it.task)}${prep?`<span class="tag">Prep</span>`:""}${sub?`<span class="sub">${e(sub)}</span>`:""}</td><td class="who">${who(it)}</td><td class="st">${e(it.ms?"Milestone":it.status)}</td></tr>`});
+  h+=`<tr class="row ${it.type}${it.ms?" ms":""}${it.status=="Done"?" done":it.status=="Skip"?" skip":""}${it.date==TODAY?" today":""}" data-i="${it.i}" tabindex="0"><td class="d">${fmt(it.date,{weekday:"short",month:"short",day:"numeric"})}</td><td class="w">${e(it.ms?ml(it):it.task)}${prep?`<span class="tag">Prep</span>`:""}${sub?`<span class="sub">${e(sub)}</span>`:""}</td><td class="who">${who(it)}</td></tr>`});
  h+=`</tbody>`;$("pvt").innerHTML=h;
- if(!rows.length)$("pvt").innerHTML+=`<tbody><tr><td colspan="4" class="pempty">Nothing to show. Turn on <b>Show earlier items</b> to see what's already happened.</td></tr></tbody>`;
+ if(!rows.length)$("pvt").innerHTML+=`<tbody><tr><td colspan="3" class="pempty">Nothing to show. Turn on <b>Show earlier items</b> to see what's already happened.</td></tr></tbody>`;
 }
 $("pchips").onclick=ev=>{const b=ev.target.closest("[data-p]");if(!b)return;cur=b.dataset.p;history.replaceState(null,"","#by-product?p="+cur);draw()};
 $("pteam").onclick=ev=>{const b=ev.target.closest("[data-t]");if(!b)return;const t=b.dataset.t;offT.has(t)?offT.delete(t):offT.add(t);b.classList.toggle("off",offT.has(t));b.setAttribute("aria-pressed",!offT.has(t));draw()};
