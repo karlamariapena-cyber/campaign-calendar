@@ -477,6 +477,19 @@ N("2027-01-16","Blue Bird Bonus Extreme","Follow up with your customers: Blue Bi
 N("2027-01-01","V2 Sweeps: Canada Eh Part Deux + Grand Prosperity","GAME LIVE","—","","Milestone","Proposed order with Dec and Feb swapped. Confirm with Suki and Fern"),
 N("2027-02-01","V2 Sweeps: Blade of Fortune + Jewels of Cleopatra","GAME LIVE","—","","Milestone","Proposed order with Dec and Feb swapped. Confirm with Suki and Fern"),
 N("2027-03-01","V2 Sweeps: Sword of Z Nudge + Nordic Paws","GAME LIVE","—","","Milestone","Proposed order with Dec and Feb swapped. Confirm with Suki and Fern"),
+// Monthly newsletter (added Dec 15): second week of January, then the first week of every month
+N("2027-01-14","Newsletter","Monthly newsletter: \"What's happening this month\" (January)","Distributors","Karla","","First issue. What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-02-04","Newsletter","Monthly newsletter: \"What's happening this month\" (February)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-03-04","Newsletter","Monthly newsletter: \"What's happening this month\" (March)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-04-01","Newsletter","Monthly newsletter: \"What's happening this month\" (April)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-05-06","Newsletter","Monthly newsletter: \"What's happening this month\" (May)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-06-03","Newsletter","Monthly newsletter: \"What's happening this month\" (June)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-07-01","Newsletter","Monthly newsletter: \"What's happening this month\" (July)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-08-05","Newsletter","Monthly newsletter: \"What's happening this month\" (August)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-09-02","Newsletter","Monthly newsletter: \"What's happening this month\" (September)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-10-07","Newsletter","Monthly newsletter: \"What's happening this month\" (October)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-11-04","Newsletter","Monthly newsletter: \"What's happening this month\" (November)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
+N("2027-12-02","Newsletter","Monthly newsletter: \"What's happening this month\" (December)","Distributors","Karla","","What's happening this month: new games, programs and offers, shows and events.","Marketing"),
 // Holiday cards
 N("2026-11-23","Holiday Cards","DEADLINE: cards signed and shipped to the distributor","Office","Karla","Done","Moved from Nov 20. Check with the distributor that they can still go out with the holiday gifts"),
 // Other marketing (added Nov 13)
@@ -640,7 +653,7 @@ N("2027-12-14","2027 plan (proposed)","Monthly distributor email: new games, sho
 N("2027-04-27","New Games Preview","New games preview for May","Distributors","Karla","","")
 ];
 
-const TYPE={"Cabinet Sales":"cab","Board Sales":"board","PFH Kiosk":"pfh","Holiday Cards":"hol","Holiday":"hol","US Holiday":"hol","Planning":"plan","Amusement Expo 2027":"plan","YES":"plan","Reporting":"plan","PFH Players":"plan","WCE Website":"plan","2027 plan (proposed)":"prop"};
+const TYPE={"Cabinet Sales":"cab","Board Sales":"board","PFH Kiosk":"pfh","Holiday Cards":"hol","Holiday":"hol","US Holiday":"hol","Planning":"plan","Amusement Expo 2027":"plan","YES":"plan","Reporting":"plan","PFH Players":"plan","WCE Website":"plan","Newsletter":"plan","2027 plan (proposed)":"prop"};
 const TNAME={launch:"New games · PFH",v2:"New games · V2 Sweeps",cab:"Cabinet sale",board:"Game board sale",pfh:"Play From Home kiosk sale",hol:"Holiday",plan:"Other marketing",prop:"Proposed · 2027 budget"};
 const PENDING={};
 const teamOf=o=>/Sales/.test(o)?"Sales":/Faran/.test(o)?"Marketing + Sales":/^(Fern|Greg)/.test(o)?"Leadership":/^Suki$/.test(o)?"Product":/^Shemal$/.test(o)?"Analytics":"Marketing";
@@ -983,7 +996,7 @@ const PRODUCTS=[
  ["games","New games","launch",it=>it.type=="launch"||it.type=="v2","New game launches","Every new game on PFH, Pull Tabs and V2 Sweeps: brief Amer 3 weeks out, Sales heads-up 1 week out, Sales follows up the day after launch."],
  ["sms","PFH players","plan",it=>it.game=="PFH Players","Play From Home – SMS Campaign","Win back lapsed Play From Home players and grow rising ones with promotional credits."],
  ["shows","Trade shows & new markets","prop",it=>it.game=="Amusement Expo 2027"||it.game=="2027 plan (proposed)","","Amusement Expo plus the proposed 2027 plan to win new US distributors (Georgia, Texas, Florida and more). Dashed = proposed, not approved yet."],
- ["other","Other marketing","plan",it=>["YES","Reporting","WCE Website","Planning","Holiday","Holiday Cards"].includes(it.game),"","YES, the WCE website, holiday sends, reporting and team meetings."]
+ ["other","Other marketing","plan",it=>["Newsletter","YES","Reporting","WCE Website","Planning","Holiday","Holiday Cards"].includes(it.game),"","The monthly newsletter, YES, the WCE website, holiday sends, reporting and team meetings."]
 ];
 const e=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
